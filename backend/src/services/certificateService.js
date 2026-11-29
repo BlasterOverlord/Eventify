@@ -213,9 +213,9 @@ class CertificateService {
         );
       doc.text(
         `Generated on: ${generatedDate}`,
-        doc.page.width - 200,
+        doc.page.width - 300,
         doc.page.height - 60,
-        { align: "right" }
+        { width: 250, align: "right" }
       );
 
       doc.end();

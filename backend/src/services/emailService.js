@@ -44,7 +44,7 @@ export const sendVerificationEmail = async (email, token) => {
       to: email,
       subject: "Email Verification",
       html: `
-        <h1>Verify Your Email</h1>
+        <h1>Verify Your Email for Eventify</h1>
         <p>Click the link below to verify your email:</p>
         <a href="${process.env.FRONTEND_URL}/verify/${token}">Verify Email</a>
       `,
