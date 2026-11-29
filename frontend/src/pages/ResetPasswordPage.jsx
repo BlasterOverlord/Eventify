@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import api, { forgotPasswordAPI } from "../utils/api";
 import ThemeSwitcher from "../components/ThemeSwitcher";
+import { getPasswordValidationError } from "../utils/passwordValidation";
 
 export const ResetPasswordPage = () => {
   const { token } = useParams();
@@ -49,14 +50,9 @@ export const ResetPasswordPage = () => {
     setMessage("");
 
     // Validation
-    if (!formData.newPassword.trim()) {
-      setError("New password is required");
-      setIsLoading(false);
-      return;
-    }
-
-    if (formData.newPassword.length < 6) {
-      setError("Password must be at least 6 characters long");
+    const passwordError = getPasswordValidationError(formData.newPassword);
+    if (passwordError) {
+      setError(passwordError);
       setIsLoading(false);
       return;
     }
@@ -291,6 +287,10 @@ export const ResetPasswordPage = () => {
                     )}
                   </button>
                 </div>
+                <p className="mt-1 text-xs text-base-content/70">
+                  Use at least 8 characters, including an uppercase letter, a
+                  lowercase letter, and a number.
+                </p>
               </div>
 
               {/* Confirm Password Input */}

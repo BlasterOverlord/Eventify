@@ -276,11 +276,14 @@ A comprehensive full-stack web application designed for university clubs to orga
    Create a `.env` file in the backend directory:
 
    ```env
-   MONGODB_URI=your_mongodb_connection_string
+   MONGO_URI=your_mongodb_connection_string
    JWT_SECRET=your_jwt_secret_key
+   JWT_EXPIRES_IN=1d
    EMAIL_USER=your_gmail_address
-   EMAIL_PASS=your_gmail_app_password
    EMAIL_FROM=your_gmail_address
+   GOOGLE_CLIENT_ID=your_google_oauth_client_id
+   GOOGLE_CLIENT_SECRET=your_google_oauth_client_secret
+   GOOGLE_REFRESH_TOKEN=your_google_oauth_refresh_token
    FRONTEND_URL=http://localhost:5173
    PORT=3000
    CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name

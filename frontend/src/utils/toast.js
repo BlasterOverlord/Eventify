@@ -178,6 +178,7 @@ export const appToasts = {
     ),
 
   // Errors
+  error: (message, title = "Error") => showToast.error(message, title),
   networkError: () =>
     showToast.error(
       "Unable to connect to the server. Please check your internet connection and try again.",
