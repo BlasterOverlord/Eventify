@@ -1,7 +1,6 @@
 import Event from "../model/event.model.js";
 import Registration from "../model/registration.model.js";
 import User from "../model/user.model.js";
-import mongoose from "mongoose";
 
 class RecommendationService {
   /**

@@ -27,9 +27,6 @@ const AdminCertificateManager = ({ event }) => {
       }
     } catch (error) {
       console.error("Error generating certificates:", error);
-      const errorMessage =
-        error.response?.data?.error ||
-        "Failed to generate certificates. Please try again.";
       appToasts.serverError();
     }
   };

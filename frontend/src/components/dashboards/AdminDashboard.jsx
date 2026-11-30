@@ -58,7 +58,7 @@ const AdminDashboard = () => {
                 ...club,
                 joinRequests: joinRequestsResponse.data.joinRequests,
               };
-            } catch (err) {
+            } catch {
               // If user is not admin of this club, ignore the error
               return { ...club, joinRequests: [] };
             }
@@ -96,7 +96,7 @@ const AdminDashboard = () => {
                 ...club,
                 joinRequests: joinRequestsResponse.data.joinRequests,
               };
-            } catch (err) {
+            } catch {
               return { ...club, joinRequests: [] };
             }
           })

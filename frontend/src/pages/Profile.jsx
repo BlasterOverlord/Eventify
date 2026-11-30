@@ -7,9 +7,6 @@ import { useUser } from "../context/UserContext";
 
 const Profile = () => {
   const { user, updateUser } = useUser();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "" });
   const [imageFile, setImageFile] = useState(null);
@@ -101,17 +98,6 @@ const Profile = () => {
     return (
       <div className="flex justify-center items-center h-64">
         <span className="loading loading-spinner loading-lg text-primary"></span>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div
-        role="alert"
-        className="alert alert-error shadow-lg max-w-lg mx-auto mt-10"
-      >
-        <span>{error}</span>
       </div>
     );
   }

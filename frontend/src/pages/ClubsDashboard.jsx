@@ -14,7 +14,6 @@ const ClubsDashboard = () => {
   const [isSearching, setIsSearching] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [clubsPerPage] = useState(12);
-  const [successMessage, setSuccessMessage] = useState("");
 
   useEffect(() => {
     const fetchClubs = async () => {
@@ -75,7 +74,7 @@ const ClubsDashboard = () => {
 
   const requestToJoinClub = async (clubId) => {
     try {
-      const response = await api.post(`/api/club/join/${clubId}`);
+      await api.post(`/api/club/join/${clubId}`);
 
       // Find the club name for the toast
       const club = allClubs.find((c) => c._id === clubId);
@@ -125,7 +124,7 @@ const ClubsDashboard = () => {
           </p>
 
           <div className="flex flex-wrap gap-2 mb-4">
-            {club.admins?.slice(0, 3).map((admin, index) => (
+            {club.admins?.slice(0, 3).map((admin) => (
               <div key={admin._id} className="badge badge-outline">
                 {admin.name}
               </div>
@@ -205,7 +204,7 @@ const ClubsDashboard = () => {
       );
     }
 
-    if (error && !successMessage) {
+    if (error) {
       return (
         <div role="alert" className="alert alert-error">
           <svg
@@ -334,45 +333,6 @@ const ClubsDashboard = () => {
             </label>
           </div>
         </div>
-
-        {/* Success/Error Messages */}
-        {successMessage && (
-          <div className="alert alert-success mb-6">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="stroke-current shrink-0 h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-            <span>{successMessage}</span>
-          </div>
-        )}
-
-        {error && successMessage && (
-          <div className="alert alert-error mb-6">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="stroke-current shrink-0 h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-            <span>{error}</span>
-          </div>
-        )}
 
         {/* Stats */}
         {!loading && (

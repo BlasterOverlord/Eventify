@@ -6,8 +6,6 @@ import {
 } from "../services/emailService.js";
 import Role from "../model/roles.model.js";
 import {
-  uploadImage,
-  deleteImage,
   updateImage,
 } from "../services/cloudinaryService.js";
 import { getPasswordValidationError } from "../utils/passwordValidation.js";
@@ -126,7 +124,7 @@ export const updateUserProfile = async (req, res) => {
           "eventify/profiles"
         );
         updateData.image = imageData;
-      } catch (error) {
+      } catch {
         return res.status(400).json({ message: "Failed to upload image" });
       }
     }

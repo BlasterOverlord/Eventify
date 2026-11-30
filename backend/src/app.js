@@ -38,19 +38,7 @@ app.use(
       scriptSrc: ["'self'", "'unsafe-inline'"],
       styleSrc: ["'self'", "'unsafe-inline'", "https:", "http:"],
       objectSrc: ["'none'"],
-      connectSrc: [
-        "'self'",
-        "https:",
-        "http:",
-        "https://res.cloudinary.com",
-        "https://api.cloudinary.com",
-        "https://avatars.githubusercontent.com",
-        "https://daintree.onrender.com",
-        "https://images.unsplash.com",
-        "https://api.unsplash.com",
-        "https://images.pexels.com",
-        "https://api.pexels.com",
-      ],
+      connectSrc: ["'self'"],
     },
   })
 );
@@ -70,11 +58,6 @@ app.use("/api/certificates", certificateRoute);
 if (process.env.NODE_ENV === "production") {
   // Serve static files from the frontend dist directory
   app.use(express.static(path.join(__dirname, "../frontend/dist")));
-
-  // Serve the vite.svg file specifically
-  app.get("/vite.svg", (req, res) => {
-    res.sendFile(path.join(__dirname, "../frontend/dist/vite.svg"));
-  });
 
   // Handle all other routes by serving the React app
   app.get("/*splat", (req, res) => {

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import api, { forgotPasswordAPI } from "../utils/api";
+import { forgotPasswordAPI } from "../utils/api";
 import ThemeSwitcher from "../components/ThemeSwitcher";
 
 export const ForgotPasswordPage = () => {

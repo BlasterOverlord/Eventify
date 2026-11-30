@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import api, { forgotPasswordAPI } from "../utils/api";
+import { forgotPasswordAPI } from "../utils/api";
 import ThemeSwitcher from "../components/ThemeSwitcher";
 import { getPasswordValidationError } from "../utils/passwordValidation";
 
@@ -25,7 +25,7 @@ export const ResetPasswordPage = () => {
 
   const validateToken = async () => {
     try {
-      const response = await forgotPasswordAPI.verifyResetToken(token);
+      await forgotPasswordAPI.verifyResetToken(token);
       setIsTokenValid(true);
     } catch (error) {
       console.log(error);

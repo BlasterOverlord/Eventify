@@ -4,7 +4,6 @@ const certificateService = new CertificateService();
 import Registration from "../model/registration.model.js";
 import Role from "../model/roles.model.js";
 import fs from "fs";
-import path from "path";
 
 class CertificateController {
   // Generate certificate for a specific registration

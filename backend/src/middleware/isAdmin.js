@@ -1,4 +1,3 @@
-import User from "../model/user.model.js";
 import Role from "../model/roles.model.js";
 
 export const isAdmin = async (req, res, next) => {

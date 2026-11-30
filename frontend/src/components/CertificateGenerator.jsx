@@ -51,9 +51,6 @@ const CertificateGenerator = ({
       }
     } catch (error) {
       console.error("Error generating certificate:", error);
-      const errorMessage =
-        error.response?.data?.error ||
-        "Failed to generate certificate. Please try again.";
       appToasts.serverError();
     }
   };

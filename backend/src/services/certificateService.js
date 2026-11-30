@@ -4,9 +4,6 @@ import path from "path";
 import { fileURLToPath } from "url";
 import Certificate from "../model/certificate.model.js";
 import Registration from "../model/registration.model.js";
-import User from "../model/user.model.js";
-import Event from "../model/event.model.js";
-import Club from "../model/club.model.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

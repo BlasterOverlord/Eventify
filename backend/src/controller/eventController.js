@@ -264,7 +264,7 @@ export const updateEvent = async (req, res) => {
           "eventify/events"
         );
         updateData.image = imageData;
-      } catch (error) {
+      } catch {
         return res.status(400).json({ message: "Failed to upload image" });
       }
     }
