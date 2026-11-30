@@ -17,28 +17,26 @@ Cloudinary has been integrated to handle image uploads for:
 npm install cloudinary multer
 ```
 
-### Configuration Files
+### Configuration
 
-#### 1. Cloudinary Config (`backend/src/config/cloudinary.js`)
+Create a Cloudinary account at [cloudinary.com](https://cloudinary.com/). Copy the **Cloud name**, **API Key**, and **API Secret** from the Cloudinary Console dashboard into `backend/.env`:
 
-```javascript
-import { v2 as cloudinary } from "cloudinary";
-
-cloudinary.config({
-  cloud_name: "dsb7ttev4",
-  api_key: "447622964742226",
-  api_secret: "qPHKa5sa89aPjcKFWiIpVac02wE",
-});
+```env
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 ```
 
-#### 2. Upload Middleware (`backend/src/middleware/upload.js`)
+The backend reads these variables in `backend/src/config/cloudinary.js` and reports which required values are missing at startup.`backend/.env.example` contains placeholders for local setup.
+
+#### Upload Middleware (`backend/src/middleware/upload.js`)
 
 - Uses multer for file handling
 - Supports image files only (JPG, PNG, GIF)
 - 5MB file size limit
 - Memory storage for processing
 
-#### 3. Cloudinary Service (`backend/src/services/cloudinaryService.js`)
+#### Cloudinary Service (`backend/src/services/cloudinaryService.js`)
 
 - `uploadImage()` - Upload new images
 - `deleteImage()` - Delete images by public_id

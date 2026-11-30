@@ -2,7 +2,14 @@ import nodemailer from "nodemailer";
 
 // Validate required environment variables
 const validateEmailConfig = () => {
-  const required = ["EMAIL_USER", "EMAIL_PASS", "EMAIL_FROM", "FRONTEND_URL"];
+  const required = [
+    "EMAIL_USER",
+    "EMAIL_FROM",
+    "FRONTEND_URL",
+    "GOOGLE_CLIENT_ID",
+    "GOOGLE_CLIENT_SECRET",
+    "GOOGLE_REFRESH_TOKEN",
+  ];
   const missing = required.filter((key) => !process.env[key]);
 
   if (missing.length > 0) {
@@ -19,8 +26,11 @@ const createTransporter = () => {
   return nodemailer.createTransport({
     service: "gmail",
     auth: {
+      type: "OAuth2",
       user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS,
+      clientId: process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+      refreshToken: process.env.GOOGLE_REFRESH_TOKEN,
     },
   });
 };
@@ -34,7 +44,7 @@ export const sendVerificationEmail = async (email, token) => {
       to: email,
       subject: "Email Verification",
       html: `
-        <h1>Verify Your Email</h1>
+        <h1>Verify Your Email for Eventify</h1>
         <p>Click the link below to verify your email:</p>
         <a href="${process.env.FRONTEND_URL}/verify/${token}">Verify Email</a>
       `,

@@ -6,6 +6,7 @@ import { useLoading } from "../context/LoadingContext";
 import { LoadingButton } from "../components/loading";
 import ThemeSwitcher from "../components/ThemeSwitcher";
 import { appToasts } from "../utils/toast";
+import { getPasswordValidationError } from "../utils/passwordValidation";
 
 export const RegisterPage = () => {
   const navigate = useNavigate();
@@ -95,11 +96,8 @@ export const RegisterPage = () => {
     }
 
     // Password validation
-    if (!formData.password) {
-      errors.password = "Password is required";
-    } else if (formData.password.length < 6) {
-      errors.password = "Password must be at least 6 characters";
-    }
+    const passwordError = getPasswordValidationError(formData.password);
+    if (passwordError) errors.password = passwordError;
 
     // Confirm password validation
     if (!formData.confirmPassword) {
@@ -494,6 +492,10 @@ export const RegisterPage = () => {
                     )}
                   </button>
                 </div>
+                <p className="mt-1 text-xs text-base-content/70">
+                  Use at least 8 characters, including an uppercase letter, a
+                  lowercase letter, and a number.
+                </p>
                 {validationErrors.password && (
                   <label className="label">
                     <span className="label-text-alt text-error flex items-center gap-1">

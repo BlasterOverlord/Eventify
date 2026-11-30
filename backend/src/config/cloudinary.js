@@ -1,9 +1,25 @@
+import "dotenv/config";
 import { v2 as cloudinary } from "cloudinary";
 
+const requiredVariables = [
+  "CLOUDINARY_CLOUD_NAME",
+  "CLOUDINARY_API_KEY",
+  "CLOUDINARY_API_SECRET",
+];
+const missingVariables = requiredVariables.filter(
+  (name) => !process.env[name]
+);
+
+if (missingVariables.length > 0) {
+  throw new Error(
+    `Missing required Cloudinary environment variables: ${missingVariables.join(", ")}`
+  );
+}
+
 cloudinary.config({
-  cloud_name: "dsb7ttev4",
-  api_key: "447622964742226",
-  api_secret: "qPHKa5sa89aPjcKFWiIpVac02wE",
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
 export default cloudinary;

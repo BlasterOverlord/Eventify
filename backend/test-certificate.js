@@ -1,62 +1,75 @@
 import mongoose from "mongoose";
 import dotenv from "dotenv";
-import certificateService from "./src/services/certificateService.js";
+import CertificateService from "./src/services/certificateService.js";
+import Certificate from "./src/model/certificate.model.js";
 import Registration from "./src/model/registration.model.js";
 import User from "./src/model/user.model.js";
 import Event from "./src/model/event.model.js";
 import Club from "./src/model/club.model.js";
+import Role from "./src/model/roles.model.js";
 
 dotenv.config();
 
-// Connect to MongoDB
-mongoose
-  .connect(process.env.MONGODB_URI)
-  .then(() => console.log("Connected to MongoDB"))
-  .catch((err) => console.error("MongoDB connection error:", err));
+const certificateService = new CertificateService();
 
 async function testCertificateGeneration() {
+  let testUser;
+  let testClub;
+  let testEvent;
+  let testRegistration;
+  let certificate;
+
   try {
+    const mongoUri = process.env.MONGO_URI ?? process.env.MONGODB_URI;
+    if (!mongoUri) {
+      throw new Error("Set MONGO_URI in the backend .env file before running this test.");
+    }
+
+    await mongoose.connect(mongoUri);
+    console.log("Connected to MongoDB");
     console.log("Testing certificate generation...");
 
     // Create test data
-    const testClub = new Club({
-      name: "Test Club",
+    const testId = `${Date.now()}-${process.pid}`;
+    let studentRole = await Role.findOne({ name: "Student" });
+    if (!studentRole) {
+      studentRole = await new Role({ name: "Student", level: 0 }).save();
+    }
+
+    testUser = new User({
+      name: "John Doe",
+      email: `john.doe.${testId}@test.com`,
+      password: "test-password",
+      role: studentRole._id,
+    });
+    await testUser.save();
+    console.log("Created test user:", testUser.name);
+
+    testClub = new Club({
+      name: `Test Club ${testId}`,
       description: "A test club for certificate generation",
-      category: "Technology",
+      userId: testUser._id,
       admins: [],
     });
     await testClub.save();
     console.log("Created test club:", testClub.name);
 
-    const testUser = new User({
-      firstName: "John",
-      lastName: "Doe",
-      email: "john.doe@test.com",
-      password: "hashedpassword",
-      role: "user",
-    });
-    await testUser.save();
-    console.log(
-      "Created test user:",
-      `${testUser.firstName} ${testUser.lastName}`
-    );
-
-    const testEvent = new Event({
-      title: "Test Event for Certificate",
+    testEvent = new Event({
+      title: `Test Event for Certificate ${testId}`,
       description: "A test event to verify certificate generation",
-      date: new Date("2024-12-15"),
+      date: new Date(),
       time: "14:00",
       location: "Main Auditorium",
       category: "Workshop",
       clubId: testClub._id,
       userId: testUser._id,
-      registrationDeadline: new Date("2024-12-14"),
+      registrationDeadline: new Date(Date.now() + 24 * 60 * 60 * 1000),
       maxAttendees: 50,
     });
     await testEvent.save();
     console.log("Created test event:", testEvent.title);
 
-    const testRegistration = new Registration({
+    testRegistration = new Registration({
       userId: testUser._id,
       eventId: testEvent._id,
       clubId: testClub._id,
@@ -68,7 +81,7 @@ async function testCertificateGeneration() {
 
     // Test certificate generation
     console.log("Generating certificate...");
-    const certificate = await certificateService.generateCertificate(
+    certificate = await certificateService.generateCertificate(
       testRegistration._id
     );
 
@@ -83,6 +96,9 @@ async function testCertificateGeneration() {
     const retrievedCertificate = await certificateService.getCertificateById(
       certificate._id
     );
+    if (!retrievedCertificate) {
+      throw new Error("Certificate retrieval returned no certificate");
+    }
     console.log("Certificate retrieval test passed");
 
     // Test user certificates
@@ -96,6 +112,9 @@ async function testCertificateGeneration() {
       testEvent._id
     );
     console.log("Event certificates count:", eventCertificates.length);
+    if (userCertificates.length !== 1 || eventCertificates.length !== 1) {
+      throw new Error("Certificate list retrieval returned an unexpected count");
+    }
 
     console.log("\n✅ All certificate tests passed!");
     console.log(
@@ -105,12 +124,26 @@ async function testCertificateGeneration() {
   } catch (error) {
     console.error("❌ Certificate test failed:", error.message);
     console.error(error.stack);
+    process.exitCode = 1;
   } finally {
-    // Close MongoDB connection
-    await mongoose.connection.close();
-    console.log("MongoDB connection closed");
+    try {
+      if (certificate) {
+        await Certificate.deleteOne({ _id: certificate._id });
+      }
+      if (testRegistration) await testRegistration.deleteOne();
+      if (testEvent) await testEvent.deleteOne();
+      if (testClub) await testClub.deleteOne();
+      if (testUser) await testUser.deleteOne();
+    } catch (error) {
+      console.error("❌ Failed to clean up certificate test data:", error.message);
+      process.exitCode = 1;
+    } finally {
+      if (mongoose.connection.readyState !== 0) {
+        await mongoose.connection.close();
+        console.log("MongoDB connection closed");
+      }
+    }
   }
 }
 
-// Run the test
-testCertificateGeneration();
+await testCertificateGeneration();

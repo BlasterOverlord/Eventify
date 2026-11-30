@@ -6,7 +6,7 @@ import { useUser } from "../context/UserContext";
 import { useLoading } from "../context/LoadingContext";
 import { LoadingButton } from "../components/loading";
 import ThemeSwitcher from "../components/ThemeSwitcher";
-import { appToasts } from "../utils/toast";
+import { appToasts, showToast } from "../utils/toast";
 
 export const LoginPage = () => {
   const navigate = useNavigate();
@@ -70,6 +70,11 @@ export const LoginPage = () => {
 
         if (!response.data.success) {
           await api.post("/api/resendVerificationEmail", formData);
+          showToast.info(
+            "We sent you a verification link. Please check your email before signing in.",
+            "Email Verification Required"
+          );
+          return;
         }
         const loginResponse = await api.post("/api/login", formData);
         if (loginResponse.status === 200) {

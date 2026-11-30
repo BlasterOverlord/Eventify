@@ -1,3 +1,5 @@
+@import "react-toastify/dist/ReactToastify.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,9 +14,6 @@ html[data-theme="light"] {
   background-color: #ffffff;
   color: #1f2937;
 }
-
-/* React Toastify CSS */
-@import "react-toastify/dist/ReactToastify.css";
 
 /* Custom toast responsive styles */
 @media (max-width: 640px) {
