@@ -23,9 +23,6 @@ The main collections are `User`, `Role`, `Club`, `Event`, `Registration`, and `C
   <img src="./database.png" alt="Eventify MongoDB ERD" width="750">
 </p>
 
-- [View the ERD as SVG](./database.svg)
-- [View the ERD as PNG](./database.png)
-
 ## Technology
 
 | Layer | Technology |
