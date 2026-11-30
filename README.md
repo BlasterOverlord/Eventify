@@ -85,6 +85,9 @@ JWT_SECRET=replace-with-a-long-random-secret
 JWT_EXPIRES_IN=1d
 
 FRONTEND_URL=http://localhost:5173
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 EMAIL_USER=your-google-account@gmail.com
 EMAIL_FROM=Eventify <your-google-account@gmail.com>
 GOOGLE_CLIENT_ID=your-google-oauth-client-id
@@ -92,7 +95,7 @@ GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret
 GOOGLE_REFRESH_TOKEN=your-google-oauth-refresh-token
 ```
 
-The current Cloudinary configuration is set in `backend/src/config/cloudinary.js`. Replace it with your own account credentials before deploying.
+Create a Cloudinary account at [cloudinary.com](https://cloudinary.com/), then find the cloud name, API key, and API secret in the Cloudinary Console's **Dashboard**. Put those values in `backend/.env`.
 
 ### 3. Start both applications
 
