@@ -6,7 +6,6 @@ import path from "path";
 import helmet from "helmet";
 import userRoute from "./route/userRoute.js";
 import verifyEmail from "./route/verifyEmail.js";
-import { sendVerificationEmail } from "./services/emailService.js";
 import verificationRoute from "./route/verificationRoute.js";
 import chatbotRoute from "./route/chatbotRoute.js";
 import cookieParser from "cookie-parser";
@@ -56,15 +55,6 @@ app.use(
   })
 );
 
-app.get("/test/email", async (req, res) => {
-  try {
-    await sendVerificationEmail("mashrur950@gmail.com", "1234567890");
-    res.send("Email sent successfully");
-  } catch (error) {
-    console.error("Email test failed:", error.message);
-    res.status(500).send(`Email test failed: ${error.message}`);
-  }
-});
 app.use("/api", testRoute);
 app.use("/api", userRoute);
 app.use("/api", verifyEmail);
