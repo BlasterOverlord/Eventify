@@ -31,7 +31,7 @@ The main collections are `User`, `Role`, `Club`, `Event`, `Registration`, and `C
 | Backend | Node.js, Express 5 |
 | Database | MongoDB, Mongoose |
 | Authentication | JWT, bcrypt, HTTP-only cookies |
-| Integrations | Cloudinary, Nodemailer with Google OAuth, PDFKit |
+| Integrations | Cloudinary, Brevo transactional email API, PDFKit |
 
 ## Project Structure
 
@@ -61,7 +61,7 @@ Eventify/
 - Node.js 22 or later
 - MongoDB local instance or MongoDB Atlas
 - A Cloudinary account
-- Gmail/Google OAuth credentials for verification and password emails
+- A Brevo account for verification and password-reset emails
 
 ### 1. Install dependencies
 
@@ -85,14 +85,12 @@ FRONTEND_URL=http://localhost:5173
 CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
-EMAIL_USER=your-google-account@gmail.com
-EMAIL_FROM=Eventify <your-google-account@gmail.com>
-GOOGLE_CLIENT_ID=your-google-oauth-client-id
-GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret
-GOOGLE_REFRESH_TOKEN=your-google-oauth-refresh-token
+BREVO_API_KEY=your-brevo-api-key
+EMAIL_FROM=your-verified-sender-email
 ```
 
 Create a Cloudinary account at [cloudinary.com](https://cloudinary.com/), then find the cloud name, API key, and API secret in the Cloudinary Console's **Dashboard**. Put those values in `backend/.env`.
+Create a Brevo account, verify a sender address, and create an API key for transactional email. Put the key and verified sender address in `backend/.env`.
 
 ### 3. Start both applications
 

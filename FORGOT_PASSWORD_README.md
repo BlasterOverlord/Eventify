@@ -109,9 +109,8 @@ Added `forgotPasswordAPI` object in `api.js` with:
 Make sure these environment variables are set in your backend:
 
 ```env
-EMAIL_USER=your-email@gmail.com
-EMAIL_PASS=your-app-password
-EMAIL_FROM=your-email@gmail.com
+BREVO_API_KEY=your-brevo-api-key
+EMAIL_FROM=your-verified-sender-email
 FRONTEND_URL=http://localhost:5173
 ```
 
