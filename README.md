@@ -1,6 +1,25 @@
 # Eventify
 
 Eventify is a full-stack university club and event management platform. It supports student event discovery and registration, club administration, role-based access, PDF certificates, personalized recommendations, and an in-app chatbot.
+🚀 Live Demo: [https://eventify-y5o2.onrender.com/] 
+
+### Admin Account - 1
+
+- **Email**: `stayhomegg+admin1@gmail.com`
+- **Password**: `gg1234EZ`
+- **Role**: Admin (Full permissions)
+
+### Admin Account - 2
+
+- **Email**: `stayhomegg+admin2@gmail.com`
+- **Password**: `gg1234EZ`
+- **Role**: Admin (Full permissions)
+
+### Student Account
+
+- **Email**: `stayhomegg+student1@gmail.com`
+- **Password**: `gg1234EZ`
+- **Role**: Student (Event browsing and registration)
 
 ## Features
 
