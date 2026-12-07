@@ -1,7 +1,8 @@
 # Eventify
 
 Eventify is a full-stack university club and event management platform. It supports student event discovery and registration, club administration, role-based access, PDF certificates, personalized recommendations, and an in-app chatbot.
-🚀 Live Demo: [https://eventify-y5o2.onrender.com/] 
+
+Live Demo: https://eventify-y5o2.onrender.com/ 
 
 ### Admin Account - 1
 
